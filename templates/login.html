@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block body %}<div class="auth"><div class="hero"><h1>FraudShield</h1><p>Check a payment’s fraud score and explore the patterns behind it.</p></div>
+<form method="post"><h1>Log in</h1><input type="hidden" name="token" value="{{session.token}}">
+<label>Username<input name="user" required autofocus autocomplete="username"></label>
+<label>Password<input name="password" type="password" required autocomplete="current-password"></label>
+{% if error %}<p class="bad" role="alert">{{error}}</p>{% endif %}<button class="btn">Log in</button></form></div>{% endblock %}

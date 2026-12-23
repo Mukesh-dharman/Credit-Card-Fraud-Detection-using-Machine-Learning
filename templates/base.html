@@ -1,0 +1,7 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FraudShield</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/style.css"></head><body>
+{% if session.user %}<header><span class="brand">FraudShield</span><nav>
+{% for ep,label in [('prediction','Prediction'),('graphs','Graphs'),('about','About')] %}<a href="{{url_for(ep)}}" class="{{'on' if request.endpoint==ep}}">{{label}}</a>{% endfor %}
+<form method="post" action="/logout"><input type="hidden" name="token" value="{{session.token}}"><button>Log out</button></form></nav></header>{% endif %}
+<main>{% block body %}{% endblock %}</main></body></html>

@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block body %}<h1>Check a transaction</h1><p class="sub">Fill in the details or load an example.</p>
+<div class="actions"><a class="btn alt" href="/?example=genuine">Load genuine example</a><a class="btn alt" href="/?example=fraud">Load fraud example</a></div>
+<div class="split"><form method="post" action="/" class="panel"><input type="hidden" name="token" value="{{session.token}}">
+{% set groups=[('Payment',['Transaction_Type','Payment_Gateway','Transaction_Channel','Merchant_Category','Transaction_Status']),('Device and place',['Device_OS','Transaction_State']),('Amount and history',m.NUMBERS.keys()|list)] %}
+{% for title,cols in groups %}<fieldset><legend>{{title}}</legend><div class="grid">{% for c in cols %}
+{% if c in m.CHOICES %}<label>{{m.CHOICES[c]}}<select name="{{c}}">{% for o in m.options[c] %}<option {{'selected' if values.get(c)==o}}>{{o}}</option>{% endfor %}</select></label>
+{% else %}<label>{{m.NUMBERS[c]}}<input type="number" step="any" name="{{c}}" value="{{values.get(c,'')}}" required></label>{% endif %}{% endfor %}</div></fieldset>{% endfor %}
+<button class="btn">Predict</button></form>
+<aside class="panel side {{'' if result is none else ('bad' if result>=0.5 else 'ok')}}" role="status">
+{% if result is none %}<div class="gauge" style="--p:0"><span>–</span></div><h2>No prediction yet</h2><p>{{error or 'Press Predict to see the fraud score.'}}</p>
+{% else %}<div class="gauge" style="--p:{{result*100}}"><span>{{(result*100)|round|int}}</span></div><h2>{{'Likely fraud' if result>=0.5 else 'Likely genuine'}}</h2><p>Fraud score out of 100</p>{% endif %}</aside></div>{% endblock %}
